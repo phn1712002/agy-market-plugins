@@ -10,9 +10,10 @@ Run this workflow when the user specifies a plugin name (or asks to install all 
 
 1. **Identify Target Plugin(s):**
    - Check the user's prompt for target plugin folder name(s) (e.g., `agy-byom`, `agy-fast`, `agy-powertools`, `agystack`, `oil-agy-title`).
-   - If no plugin name was specified, list available plugin folders in `agy-market-plugins` (excluding `.agent` and `scripts`) and ask the user which one(s) to install.
+   - If no plugin name was specified, list available plugins from `list_plugins.md` (and local folders in `agy-market-plugins` excluding `.agent` and `scripts`) and ask the user which one(s) to install.
 
-2. **Sync Target Repository First:**
+2. **Ensure Local Clone Exists & Sync Repository:**
+   - If `<plugin-dir>` is missing locally (e.g., on a fresh workspace clone), run `.\scripts\clone.ps1` (Windows) or `bash scripts/clone.sh` (Unix/Git Bash) to bootstrap missing repositories from `list_plugins.md`.
    - Check if the working tree is clean (`git -C <plugin-dir> status --porcelain`). If clean, run `git -C <plugin-dir> fetch --all --prune` and `git -C <plugin-dir> pull --ff-only` so the latest version is installed. If dirty, warn the user before pulling.
 
 3. **Inspect Plugin Manifest & Documentation:**

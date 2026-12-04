@@ -14,6 +14,8 @@ A personal, centralized collection and staging workspace for **Antigravity (`agy
 | **`agystack`** | Core stack and workflow bundle for Antigravity |
 | **`oil-agy-title`** | Title and UI enhancement plugin for Antigravity |
 
+*(Full upstream repository URLs are maintained in `list_plugins.md`.)*
+
 ---
 
 ## 🗂️ Directory Structure
@@ -26,6 +28,9 @@ agy-market-plugins/
 │       ├── install-market-plugin.md   # Slash command: /install-market-plugin
 │       └── update-market-plugins.md   # Slash command: /update-market-plugins
 ├── scripts/
+│   ├── clone.bat                      # Windows CMD clone script from list_plugins.md
+│   ├── clone.ps1                      # Windows PowerShell clone script from list_plugins.md
+│   ├── clone.sh                       # Git Bash / WSL / Linux / macOS clone script
 │   ├── update.bat                     # Windows CMD sync script
 │   ├── update.ps1                     # Windows PowerShell sync script
 │   └── update.sh                      # Git Bash / WSL / Linux / macOS sync script
@@ -34,10 +39,30 @@ agy-market-plugins/
 ├── agy-powertools/
 ├── agystack/
 ├── oil-agy-title/
+├── list_plugins.md                    # Manifest of upstream plugin Git URLs
 ├── .gitignore                         # Ignores cloned plugin folders, *.bak, and OS files
 ├── AGENTS.md                          # Workspace rules & SOPs for Antigravity Agent
 └── README.md
 ```
+
+---
+
+## 🚀 Cloning Plugins on a New Machine
+
+After cloning `agy-market-plugins`, run the clone script for your environment to download all plugins listed in `list_plugins.md`:
+
+- **Windows (PowerShell):**
+  ```powershell
+  .\scripts\clone.ps1
+  ```
+- **Windows (CMD / Double-click):**
+  ```bat
+  scripts\clone.bat
+  ```
+- **Git Bash / WSL / Linux / macOS:**
+  ```bash
+  bash scripts/clone.sh
+  ```
 
 ---
 
@@ -64,9 +89,9 @@ All sync scripts live inside `scripts/` and automatically target the workspace r
 
 When opening this workspace in Antigravity, you can run these slash commands:
 
-- **`/update-market-plugins`** — Runs the sync script for your OS, inspects skipped or diverged repositories, checks `AGENTS.md` inventory, and outputs a summary table.
-- **`/install-market-plugin <plugin-name>`** — Syncs the target plugin repository, inspects its `README.md` and assets, creates `.bak` backups before overwriting files, and installs it into your global or local Antigravity setup.
-- **`/add-market-plugin <git-url>`** — Clones a new plugin repository into the workspace, registers it in `.gitignore`, `README.md`, and `AGENTS.md`, and commits/pushes the workspace metadata changes to GitHub.
+- **`/update-market-plugins`** — Bootstraps missing plugins if needed, runs the sync script for your OS, inspects skipped or diverged repositories, checks manifest inventory, and outputs a summary table.
+- **`/install-market-plugin <plugin-name>`** — Ensures the plugin is cloned, syncs it, inspects its `README.md` and assets, creates `.bak` backups before overwriting files, and installs it into your global or local Antigravity setup.
+- **`/add-market-plugin <git-url>`** — Clones a new plugin repository into the workspace, registers it in `list_plugins.md`, `.gitignore`, `README.md`, and `AGENTS.md`, and commits/pushes the workspace metadata changes to GitHub.
 
 ---
 
@@ -77,5 +102,5 @@ When opening this workspace in Antigravity, you can run these slash commands:
    git clone <repository-url>
    ```
 2. Add `<plugin-folder>/` to `.gitignore` so nested `.git` directories are not tracked in the workspace repo.
-3. Add the plugin entry to `README.md` and `AGENTS.md`, then commit and push the workspace metadata updates.
+3. Add the repository entry to `list_plugins.md`, and add the plugin entry to `README.md` and `AGENTS.md`, then commit and push the workspace metadata updates.
 4. Run `.\scripts\update.ps1` (or `bash scripts/update.sh`) to verify syncing works cleanly.

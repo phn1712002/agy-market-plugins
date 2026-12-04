@@ -1,36 +1,32 @@
 ---
-description: Inspect, sync, and install one or more Antigravity plugins from the local marketplace folder
+description: Sync and update all cloned Antigravity plugin repositories in the marketplace staging folder
 ---
 
-# Workflow: Install Market Plugin (`/install-market-plugin`)
+# Workflow: Update Market Plugins (`/update-market-plugins`)
 
-Run this workflow when the user specifies a plugin name (or asks to install all plugins) from `agy-market-plugins` into their Antigravity environment.
+Run this workflow to bootstrap missing clones from `list_plugins.md` and safely pull the latest upstream changes across all plugin repositories in `agy-market-plugins`.
 
 ## Steps
 
-1. **Identify Target Plugin(s):**
-   - Check the user's prompt for target plugin folder name(s) (e.g., `agy-byom`, `agy-fast`, `agy-powertools`, `agystack`, `oil-agy-title`).
-   - If no plugin name was specified, list available plugin folders in `agy-market-plugins` (excluding `.agent` and `scripts`) and ask the user which one(s) to install.
+1. **Bootstrap Missing Plugins (If Any):**
+   - Compare local folders against `list_plugins.md`.
+   - If any registered plugin directory is missing locally, run the clone script first:
+     - **Windows (PowerShell / CMD):** `.\scripts\clone.ps1` (or `scripts\clone.bat`)
+     - **Git Bash / WSL / Linux / macOS:** `bash scripts/clone.sh`
 
-2. **Sync Target Repository First:**
-   - Check if the working tree is clean (`git -C <plugin-dir> status --porcelain`). If clean, run `git -C <plugin-dir> fetch --all --prune` and `git -C <plugin-dir> pull --ff-only` so the latest version is installed. If dirty, warn the user before pulling.
+2. **Detect OS & Run Sync Script:**
+   - On **Windows (PowerShell / CMD)**: Execute `.\scripts\update.ps1` (or `scripts\update.bat` if PowerShell execution is restricted).
+   - On **Git Bash / WSL / Linux / macOS**: Execute `bash scripts/update.sh`.
 
-3. **Inspect Plugin Manifest & Documentation:**
-   - Read `<plugin-dir>/README.md` (and `INSTALL.md` if present) thoroughly.
-   - Scan `<plugin-dir>` for:
-     - **Antigravity assets:** `.agent/`, `rules/`, `workflows/`, `skills/`, `AGENTS.md`, `*.yaml`, `*.json`
-     - **Scripts & packages:** `package.json`, `pyproject.toml`, `requirements.txt`, `install.ps1`, `install.sh`, `Makefile`
-   - Do **not** blindly execute install scripts without reading their contents first.
+3. **Analyze Sync Output:**
+   - Parse the terminal output for `[OK]`, `[WARN]`, `[SKIP]`, and `[FAIL]` statuses.
+   - Note that non-repo folders such as `.agent` and `scripts` will report `[SKIP]`, which is expected.
+   - If any plugin repository was skipped due to uncommitted local changes (`[WARN]`), run `git -C <plugin-dir> status` and `git -C <plugin-dir> diff` to inspect what changed locally, then report it to the user before taking any action.
+   - If any repository failed fast-forward pull (`[FAIL]`), check `git -C <plugin-dir> status` and branch divergence (`git -C <plugin-dir> log --oneline --graph -n 5`) and ask the user how they want to resolve it.
 
-4. **Confirm Scope & Backup Existing Configs:**
-   - Determine whether the plugin installs **globally** (user's Antigravity global config/rules directory) or **locally** (into a specific target project path). Ask the user if ambiguous.
-   - Before overwriting any existing Antigravity config, rule, or workflow file, create a `.bak` backup copy and ask for confirmation if destructive changes are required.
+4. **Check Manifest Inventory (`list_plugins.md`, `AGENTS.md`, `README.md`):**
+   - Compare the current plugin subdirectories in `agy-market-plugins` with `list_plugins.md` and Section 1 of `AGENTS.md`.
+   - If new plugin folders were added manually and are missing from `list_plugins.md`, `AGENTS.md`, or `.gitignore`, offer to update them.
 
-5. **Execute Installation:**
-   - Follow the exact installation steps documented in the plugin's `README.md`.
-   - Install required runtime dependencies (`npm install`, `pip install`, etc.) if applicable.
-   - Copy or link Antigravity rules, workflows, skills, or configs to their destination paths.
-
-6. **Verify & Report:**
-   - Verify that copied files, binaries, or dependencies are in place and exited cleanly (`0`).
-   - Summarize what was installed, where files were placed, and any post-install actions needed (e.g., setting environment variables/API keys or restarting Antigravity).
+5. **Summary Report:**
+   - Present a concise summary table listing each plugin folder, its current branch/latest commit hash (`git -C <plugin-dir> rev-parse --short HEAD`), and its sync status (`Updated`, `Up-to-date`, `Cloned`, `Skipped`, or `Needs Attention`).
