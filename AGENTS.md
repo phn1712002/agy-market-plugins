@@ -11,6 +11,7 @@
 - `agy-powertools/` — Extended utilities and power-user tools
 - `agystack/` — Core stack and workflow bundle
 - `oil-agy-title/` — Title and UI enhancement plugin
+- `llm-wiki/` — Obsidian second-brain / knowledge vault plugin (embedded; no separate upstream repo)
 - `list_plugins.md` — Source repository manifest used to bootstrap/clone plugins on a new machine
 - `.gitignore` — Excludes cloned plugin directories, `*.bak`, and OS artifacts
 - `README.md` & `AGENTS.md` — Workspace documentation and agent rules
@@ -20,7 +21,7 @@
 ## 2. Core Agent Guardrails
 When operating inside this workspace, Antigravity **MUST** obey these rules:
 
-1. **Upstream Read-Only Policy:** Never modify files inside plugin subdirectories (`agy-*`, `agystack`, `oil-agy-title`) unless explicitly asked to apply a local patch. Keep working trees clean so `git pull --ff-only` succeeds.
+1. **Upstream Read-Only Policy:** Never modify files inside plugin subdirectories (`agy-*`, `agystack`, `oil-agy-title`) unless explicitly asked to apply a local patch. Keep working trees clean so `git pull --ff-only` succeeds. Exception: `llm-wiki/` has no upstream repo and no `.git` — its files are committed directly into this workspace repository, so it is safe (and expected) to edit and commit changes there.
 2. **Inspect Before Executing:** Always read a plugin's `README.md`, `INSTALL.md`, `package.json`, `pyproject.toml`, or `install.*` scripts before running any setup or installation commands.
 3. **Sync Before Installing:** Ensure the target plugin clone exists locally (bootstrap via `scripts/clone.*` if missing) and is up to date (`git -C <plugin-dir> pull --ff-only`) before installing or updating it into Antigravity.
 4. **Backup & Confirm:**

@@ -36,7 +36,8 @@ git clone https://github.com/phn1712002/agy_market_plugins.git && cd agy_market_
 | **`agy-fast`** | Performance and speed optimization plugin |
 | **`agy-powertools`** | Extended utilities and power-user tools for Antigravity |
 | **`agystack`** | Core stack and workflow bundle for Antigravity |
-| **`oil-agy-title`** | Title and UI enhancement plugin for Antigravity
+| **`oil-agy-title`** | Title and UI enhancement plugin for Antigravity |
+| **`llm-wiki`** | Obsidian second-brain / knowledge vault maintainer plugin for Antigravity |
 
 *(Full upstream repository URLs are maintained in `list_plugins.md`.)*
 

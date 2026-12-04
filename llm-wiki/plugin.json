@@ -1,0 +1,12 @@
+{
+  "name": "llm-wiki",
+  "displayName": "LLM Wiki",
+  "version": "1.0.0",
+  "description": "Turn Antigravity into a disciplined second-brain maintainer that incrementally builds, links, and audits an Obsidian knowledge vault.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Initialize a new LLM Wiki vault in ./my-vault with topic 'AI Research'",
+    "Ingest a new document from raw/ into the wiki",
+    "Run a health check and audit my wiki vault"
+  ]
+}
