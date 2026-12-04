@@ -1,0 +1,4 @@
+# Local backups & OS files
+*.bak
+.DS_Store
+Thumbs.db
