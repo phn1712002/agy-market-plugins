@@ -59,11 +59,7 @@ agy-market-plugins/
 │   ├── update.bat                     # Windows CMD sync script
 │   ├── update.ps1                     # Windows PowerShell sync script
 │   └── update.sh                      # Git Bash / WSL / Linux / macOS sync script
-├── agy-byom/
-├── agy-fast/
-├── agy-powertools/
-├── agystack/
-├── oil-agy-title/
+├── {plugins}/
 ├── list_plugins.md                    # Manifest of upstream plugin Git URLs
 ├── .gitignore                         # Ignores cloned plugin folders, *.bak, and OS files
 ├── AGENTS.md                          # Workspace rules & SOPs for Antigravity Agent
