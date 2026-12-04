@@ -1,3 +1,10 @@
+# Plugins
+agy-byom/
+agy-fast/
+agy-powertools/
+agystack/
+oil-agy-title/
+
 # Local backups & OS files
 *.bak
 .DS_Store
