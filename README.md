@@ -8,21 +8,21 @@ A personal, centralized collection and staging workspace for **Antigravity (`agy
 
 ### Windows (PowerShell)
 ```powershell
-git clone [https://github.com/](https://github.com/)<your-username>/agy-market-plugins.git
+git clone [https://github.com/](https://github.com/)phn1712002/agy-market-plugins.git
 cd agy-market-plugins
 .\scripts\clone.ps1
 ```
 
 ### Windows (CMD)
 ```bat
-git clone [https://github.com/](https://github.com/)<your-username>/agy-market-plugins.git
+git clone [https://github.com/](https://github.com/)phn1712002/agy-market-plugins.git
 cd agy-market-plugins
 scripts\clone.bat
 ```
 
 ### Git Bash / WSL / Linux / macOS
 ```bash
-git clone [https://github.com/](https://github.com/)<your-username>/agy-market-plugins.git && cd agy-market-plugins && bash scripts/clone.sh
+git clone [https://github.com/](https://github.com/)phn1712002/agy-market-plugins.git && cd agy-market-plugins && bash scripts/clone.sh
 ```
 
 > **Tip:** Since plugin folders are ignored in `.gitignore` to keep the workspace repository clean, running `clone.ps1`, `clone.bat`, or `clone.sh` right after cloning `agy-market-plugins` will automatically download every repository listed in `list_plugins.md`[cite: 6].
