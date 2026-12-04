@@ -49,7 +49,7 @@ git clone https://github.com/phn1712002/agy-market-plugins.git && cd agy-market-
 agy-market-plugins/
 ├── .agent/
 │   └── workflows/
-│       ├── add-market-plugin.md     # Slash command: /add-market-plugin
+│       ├── add-market-plugin.md       # Slash command: /add-market-plugin
 │       ├── install-market-plugin.md   # Slash command: /install-market-plugin
 │       └── update-market-plugins.md   # Slash command: /update-market-plugins
 ├── scripts/
