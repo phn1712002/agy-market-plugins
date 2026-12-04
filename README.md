@@ -127,4 +127,4 @@ When opening this workspace in Antigravity, you can run these slash commands:
 4. Run `.\scripts\update.ps1` (or `bash scripts/update.sh`) to verify syncing works cleanly.
 
 ## 📄 License
-This project is licensed under the MIT License. See the LICENSE file for full details.
+This project is licensed under the **MIT License**. See the [`LICENSE`](LICENSE) file for full details.
