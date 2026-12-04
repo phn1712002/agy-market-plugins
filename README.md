@@ -7,24 +7,24 @@ A personal, centralized collection and staging workspace for **Antigravity (`agy
 
 ### Windows (PowerShell)
 ```powershell
-git clone https://github.com/phn1712002/agy-market-plugins.git
-cd agy-market-plugins
+git clone https://github.com/phn1712002/agy_market_plugins.git
+cd agy_market_plugins
 .\scripts\clone.ps1
 ```
 
 ### Windows (CMD)
 ```bat
-git clone https://github.com/phn1712002/agy-market-plugins.git
-cd agy-market-plugins
+git clone https://github.com/phn1712002/agy_market_plugins.git
+cd agy_market_plugins
 scripts\clone.bat
 ```
 
 ### Git Bash / WSL / Linux / macOS
 ```bash
-git clone https://github.com/phn1712002/agy-market-plugins.git && cd agy-market-plugins && bash scripts/clone.sh
+git clone https://github.com/phn1712002/agy_market_plugins.git && cd agy_market_plugins && bash scripts/clone.sh
 ```
 
-> **Tip:** Since plugin folders are ignored in `.gitignore` to keep the workspace repository clean, running `clone.ps1`, `clone.bat`, or `clone.sh` right after cloning `agy-market-plugins` will automatically download every repository listed in `list_plugins.md`.
+> **Tip:** Since plugin folders are ignored in `.gitignore` to keep the workspace repository clean, running `clone.ps1`, `clone.bat`, or `clone.sh` right after cloning `agy_market_plugins` will automatically download every repository listed in `list_plugins.md`.
 
 ---
 
@@ -45,7 +45,7 @@ git clone https://github.com/phn1712002/agy-market-plugins.git && cd agy-market-
 ## 🗂️ Directory Structure
 
 ```text
-agy-market-plugins/
+agy_market_plugins/
 ├── .agent/
 │   └── workflows/
 │       ├── add-market-plugin.md       # Slash command: /add-market-plugin
@@ -69,7 +69,7 @@ agy-market-plugins/
 
 ## 🚀 Cloning Plugins on a New Machine
 
-After cloning `agy-market-plugins`, run the clone script for your environment to download all plugins listed in `list_plugins.md`:
+After cloning `agy_market_plugins`, run the clone script for your environment to download all plugins listed in `list_plugins.md`:
 
 - **Windows (PowerShell):**
   ```powershell
@@ -88,7 +88,7 @@ After cloning `agy-market-plugins`, run the clone script for your environment to
 
 ## 🔄 Syncing Upstream Updates
 
-All sync scripts live inside `scripts/` and automatically target the workspace root (`agy-market-plugins`). They run `git fetch --all --prune` and `git pull --ff-only`, skipping any repository that has uncommitted local changes.
+All sync scripts live inside `scripts/` and automatically target the workspace root (`agy_market_plugins`). They run `git fetch --all --prune` and `git pull --ff-only`, skipping any repository that has uncommitted local changes.
 
 - **Windows (PowerShell):**
   ```powershell
@@ -117,7 +117,7 @@ When opening this workspace in Antigravity, you can run these slash commands:
 
 ## ➕ Adding a New Plugin
 
-1. Clone the upstream repository directly into `agy-market-plugins/`:
+1. Clone the upstream repository directly into `agy_market_plugins/`:
    ```bash
    git clone <repository-url>
    ```
