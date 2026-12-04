@@ -1,6 +1,6 @@
 # Antigravity Personal Plugin Marketplace (`agy-market-plugins`)
 
-A personal, centralized collection and staging workspace for **Antigravity (`agy`)** plugins, extensions, and workflow bundles. Each plugin subdirectory is an independent Git clone excluded from the root workspace repository via `.gitignore` for clean upstream syncing and installation[cite: 6].
+A personal, centralized collection and staging workspace for **Antigravity (`agy`)** plugins, extensions, and workflow bundles. Each plugin subdirectory is an independent Git clone excluded from the root workspace repository via `.gitignore` for clean upstream syncing and installation.
 
 ---
 
