@@ -125,3 +125,6 @@ When opening this workspace in Antigravity, you can run these slash commands:
 2. Add `<plugin-folder>/` to `.gitignore` so nested `.git` directories are not tracked in the workspace repo.
 3. Add the repository entry to `list_plugins.md`, and add the plugin entry to `README.md` and `AGENTS.md`, then commit and push the workspace metadata updates.
 4. Run `.\scripts\update.ps1` (or `bash scripts/update.sh`) to verify syncing works cleanly.
+
+## 📄 License
+This project is licensed under the MIT License. See the LICENSE file for full details.
