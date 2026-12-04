@@ -1,80 +1,59 @@
-# AGENTS.md — Antigravity Plugin Setup Workspace
+# AGENTS.md — Antigravity Market Plugins (`agy-market-plugins`)
 
 ## 1. Workspace Overview
-This repository/folder (`agy-plugins-setup`) is a centralized staging and management hub for Antigravity (`agy`) plugins and extensions. Each first-level subdirectory is an independent Git repository cloned from upstream sources.
+`agy-market-plugins` is a personal, centralized staging and management hub for **Antigravity (`agy`)** plugins. Each plugin subdirectory is an independent Git clone excluded from the root repository via `.gitignore`.
 
-### Current Directory Structure
+### Directory Layout
+- `.agent/workflows/` — Slash commands (`/update-market-plugins`, `/install-market-plugin`, `/add-market-plugin`)
+- `scripts/` — Cross-platform upstream sync scripts (`update.ps1`, `update.bat`, `update.sh`)
 - `agy-byom/` — Bring Your Own Model integration plugin
 - `agy-fast/` — Performance and speed optimization plugin
-- `agy-powertools/` — Extended utilities and power-user tools for Antigravity
-- `agystack/` — Core stack / workflow bundle for Antigravity
-- `oil-agy-title/` — Title / UI enhancement plugin for Antigravity
-- `update.bat` — Windows CMD batch script to sync all plugin repositories
-- `update.ps1` — Windows PowerShell script to sync all plugin repositories
-- `update.sh` — Cross-platform Bash script (Git Bash / WSL / Linux / macOS) to sync all plugin repositories
+- `agy-powertools/` — Extended utilities and power-user tools
+- `agystack/` — Core stack and workflow bundle
+- `oil-agy-title/` — Title and UI enhancement plugin
+- `.gitignore` — Excludes cloned plugin directories, `*.bak`, and OS artifacts
+- `README.md` & `AGENTS.md` — Workspace documentation and agent rules
 
 ---
 
-## 2. Agent Rules & Behavior
-When operating inside this workspace, Antigravity MUST follow these rules:
+## 2. Core Agent Guardrails
+When operating inside this workspace, Antigravity **MUST** obey these rules:
 
-1. **Read-Only Upstream Policy:** Never modify files inside individual plugin folders (`agy-*`, `agystack`, `oil-agy-title`) unless explicitly instructed to patch or configure a local override. Keep working trees clean so `git pull --ff-only` succeeds without conflicts.
-2. **Inspect Before Installing:** Every plugin repository has its own structure (Node.js, Python, Go, PureBasic, shell scripts, or Antigravity rule/workflow files). Always inspect a plugin's `README.md`, `package.json`, `pyproject.toml`, `install.*`, or manifest files before executing any installation steps.
-3. **Sync First:** Before installing or updating a plugin into the user's global/local Antigravity environment, ensure the local clone is up to date.
-4. **Confirm Destructive or Global Actions:** Ask for confirmation before:
-   - Overwriting existing Antigravity config files, rules, or workflows.
-   - Installing global system packages or modifying PATH / environment variables.
-   - Running `git reset --hard` on any plugin repository.
+1. **Upstream Read-Only Policy:** Never modify files inside plugin subdirectories (`agy-*`, `agystack`, `oil-agy-title`) unless explicitly asked to apply a local patch. Keep working trees clean so `git pull --ff-only` succeeds.
+2. **Inspect Before Executing:** Always read a plugin's `README.md`, `INSTALL.md`, `package.json`, `pyproject.toml`, or `install.*` scripts before running any setup or installation commands.
+3. **Sync Before Installing:** Ensure the target plugin clone is up to date (`git -C <plugin-dir> pull --ff-only`) before installing or updating it into Antigravity.
+4. **Backup & Confirm:**
+   - Create a `.bak` backup before overwriting any existing Antigravity config, rule, workflow, or skill file.
+   - Ask for user confirmation before destructive actions (`git reset --hard`, overwriting configs, installing global system packages, or modifying `PATH`/env vars).
+5. **Clean Root Git History:** Never commit nested plugin directories as gitlinks/submodules. Only track workspace metadata (`AGENTS.md`, `README.md`, `.gitignore`, `.agent/`, `scripts/`).
 
 ---
 
-## 3. Syncing All Repositories
-To pull the latest upstream changes across all plugin folders safely (fast-forward only, skipping repos with uncommitted changes):
+## 3. Standard Operations
 
-- **Windows (PowerShell):**
-  ```powershell
-  .\update.ps1
-  ```
-- **Windows (CMD / Double-click):**
-  ```bat
-  update.bat
-  ```
-- **Git Bash / WSL / Unix:**
-  ```bash
-  bash update.sh
-  ```
+### A. Sync All Upstream Repositories (`/update-market-plugins`)
+All sync scripts reside in `scripts/` and automatically target the parent workspace root (`agy-market-plugins`):
+- **Windows (PowerShell):** `.\scripts\update.ps1`
+- **Windows (CMD):** `scripts\update.bat`
+- **Git Bash / WSL / Unix:** `bash scripts/update.sh`
 
-### Adding a New Plugin
-1. Clone the plugin repository directly into `agy-plugins-setup/`:
+*(Note: `.agent` and `scripts` will naturally report `[SKIP]` as they are workspace folders, not Git repos.)*
+
+### B. Add a New Plugin (`/add-market-plugin <git-url>`)
+1. Clone into workspace root: `git clone <repo-url> <plugin-dir>`.
+2. Append `<plugin-dir>/` to `.gitignore`.
+3. Register `<plugin-dir>` with a short description in `README.md` and Section 1 of `AGENTS.md`.
+4. Stage and commit only workspace metadata:
    ```bash
-   git clone <repo-url>
+   git add .gitignore README.md AGENTS.md
+   git commit -m "docs: add <plugin-dir> to marketplace workspace"
    ```
-2. Update the directory list in Section 1 of this `AGENTS.md` file.
-3. Re-run `update.ps1` / `update.sh` to verify sync compatibility.
+5. Push to `origin` (confirm with user if working tree has unrelated changes).
 
----
-
-## 4. Standard Installation Workflow (For Antigravity Agent)
-When the user asks to **install**, **setup**, or **update** one or all plugins from this workspace into Antigravity:
-
-### Step 1: Sync Latest Code
-Run the appropriate sync script (`.\update.ps1` on Windows or `bash update.sh` in Bash) or `git -C <plugin-dir> pull --ff-only` for a specific plugin.
-
-### Step 2: Detect Plugin Type & Requirements
-Check the target plugin directory for:
-- **Documentation:** `README.md`, `INSTALL.md`, `docs/`
-- **Antigravity Native Assets:** `.agent/`, `rules/`, `workflows/`, `skills/`, `AGENTS.md`, `*.yaml` / `*.json` configs
-- **Runtime / Dependencies:**
-  - `package.json` → Check Node.js version, run `npm install` (or `pnpm`/`bun` if lockfile dictates) and build scripts if required.
-  - `pyproject.toml` / `requirements.txt` → Check Python environment (`uv`, `pip`, or `venv`).
-  - `Makefile` / `install.sh` / `install.ps1` → Review script contents before running.
-
-### Step 3: Install & Link to Antigravity
-- Follow the exact installation instructions specified in that plugin's `README.md`.
-- If the plugin provides Antigravity rules, workflows, or skills, copy or symlink them into the target Antigravity configuration directory (global or project-specific, as requested by the user).
-- Preserve existing user configurations by creating a `.bak` backup before overwriting any config file.
-
-### Step 4: Verify Installation
-- Confirm dependencies installed with exit code `0`.
-- Verify expected binaries, CLI commands, or Antigravity config files exist in their destination paths.
-- Report a concise summary of installed/updated plugins, target paths, and any required post-install steps (e.g., API keys, restarting Antigravity).
+### C. Install a Plugin (`/install-market-plugin <plugin-dir>`)
+1. **Sync:** Verify clean status (`git -C <plugin-dir> status --porcelain`) and run `git -C <plugin-dir> fetch --all --prune && git -C <plugin-dir> pull --ff-only`.
+2. **Inspect:** Read `<plugin-dir>/README.md` and scan for:
+   - **Antigravity assets:** `.agent/`, `rules/`, `workflows/`, `skills/`, `AGENTS.md`, `*.yaml`, `*.json`
+   - **Dependencies/Scripts:** `package.json`, `pyproject.toml`, `requirements.txt`, `Makefile`, `install.ps1`, `install.sh`
+3. **Scope & Backup:** Confirm target scope (**global** Antigravity config vs. **local** project path) if ambiguous, and back up any conflicting target files as `*.bak`.
+4. **Install & Verify:** Execute the documented installation steps, verify exit code `0` and destination files, and report installed paths plus any required post-install actions (API keys, env vars, restart).

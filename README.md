@@ -1,6 +1,6 @@
 # Antigravity Personal Plugin Marketplace (`agy-market-plugins`)
 
-A personal, centralized collection and staging workspace for **Antigravity (`agy`)** plugins, extensions, and workflow bundles. Each plugin directory is maintained as an independent Git clone for easy upstream syncing and installation.
+A personal, centralized collection and staging workspace for **Antigravity (`agy`)** plugins, extensions, and workflow bundles. Each plugin subdirectory is an independent Git clone excluded from the root workspace repository via `.gitignore` for clean upstream syncing and installation.
 
 ---
 
@@ -22,6 +22,7 @@ A personal, centralized collection and staging workspace for **Antigravity (`agy
 agy-market-plugins/
 ├── .agent/
 │   └── workflows/
+│       ├── add-market-plugin.md     # Slash command: /add-market-plugin
 │       ├── install-market-plugin.md   # Slash command: /install-market-plugin
 │       └── update-market-plugins.md   # Slash command: /update-market-plugins
 ├── scripts/
@@ -33,7 +34,8 @@ agy-market-plugins/
 ├── agy-powertools/
 ├── agystack/
 ├── oil-agy-title/
-├── AGENTS.md                          # Workspace rules & instructions for Antigravity Agent
+├── .gitignore                         # Ignores cloned plugin folders, *.bak, and OS files
+├── AGENTS.md                          # Workspace rules & SOPs for Antigravity Agent
 └── README.md
 ```
 
@@ -41,7 +43,7 @@ agy-market-plugins/
 
 ## 🔄 Syncing Upstream Updates
 
-All sync scripts are located inside `scripts/` and automatically target the workspace root (`agy-market-plugins`). They safely perform `git fetch --all --prune` and `git pull --ff-only`, skipping any repository with uncommitted local changes.
+All sync scripts live inside `scripts/` and automatically target the workspace root (`agy-market-plugins`). They run `git fetch --all --prune` and `git pull --ff-only`, skipping any repository that has uncommitted local changes.
 
 - **Windows (PowerShell):**
   ```powershell
@@ -60,10 +62,11 @@ All sync scripts are located inside `scripts/` and automatically target the work
 
 ## 🤖 Antigravity Workflows
 
-When opening this workspace in Antigravity, you can trigger built-in slash commands:
+When opening this workspace in Antigravity, you can run these slash commands:
 
-- **`/update-market-plugins`** — Automatically runs the appropriate sync script for your OS, inspects any skipped/diverged repos, checks `AGENTS.md` inventory, and outputs a status summary.
-- **`/install-market-plugin <plugin-name>`** — Syncs the target plugin repository, inspects its `README.md` and assets, backs up existing configs (`.bak`), and installs it into your global or local Antigravity environment.
+- **`/update-market-plugins`** — Runs the sync script for your OS, inspects skipped or diverged repositories, checks `AGENTS.md` inventory, and outputs a summary table.
+- **`/install-market-plugin <plugin-name>`** — Syncs the target plugin repository, inspects its `README.md` and assets, creates `.bak` backups before overwriting files, and installs it into your global or local Antigravity setup.
+- **`/add-market-plugin <git-url>`** — Clones a new plugin repository into the workspace, registers it in `.gitignore`, `README.md`, and `AGENTS.md`, and commits/pushes the workspace metadata changes to GitHub.
 
 ---
 
@@ -73,5 +76,6 @@ When opening this workspace in Antigravity, you can trigger built-in slash comma
    ```bash
    git clone <repository-url>
    ```
-2. Add the new plugin entry to `README.md` and `AGENTS.md`.
-3. Run `.\scripts\update.ps1` (or `bash scripts/update.sh`) to verify syncing works cleanly.
+2. Add `<plugin-folder>/` to `.gitignore` so nested `.git` directories are not tracked in the workspace repo.
+3. Add the plugin entry to `README.md` and `AGENTS.md`, then commit and push the workspace metadata updates.
+4. Run `.\scripts\update.ps1` (or `bash scripts/update.sh`) to verify syncing works cleanly.
